@@ -350,5 +350,24 @@ displayCategoryExpense();
 
 // get budget data
 function getBudgetData() {
-    return JSON.parse(localStorage.getItem("budgets"));
+
+    let budgets = localStorage.getItem("budgets");
+
+    if (budgets == null) {
+
+        budgets = [
+            { type: "Food", amount: 0 },
+            { type: "Travel", amount: 0 },
+            { type: "Clothing", amount: 0 },
+            { type: "Grocery", amount: 0 },
+            { type: "Bills", amount: 0 },
+            { type: "Other", amount: 0 }
+        ];
+
+        localStorage.setItem("budgets", JSON.stringify(budgets));
+
+        return budgets;
+    }
+
+    return JSON.parse(budgets);
 }
