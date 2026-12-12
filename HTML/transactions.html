@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pocketly</title>
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- ADD EXPENSE WINDOW STYLING -->
+
+    <div class="expense-window" id="expenseWindow">
+
+        <div class="expense-window-content">
+
+            <div class="expense-header">
+                <h2>Add New Expense</h2>
+
+                <button type="button" class="close-expense-window" id="closeExpenseWindow">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="expenseForm">
+
+                <div class="expense-input-group">
+                    <label for="expenseType">Expense Type</label>
+
+                    <select id="expenseType" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Grocery">Grocery</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="expense-input-group">
+                    <label for="expenseAmount">Amount</label>
+
+                    <input type="number" id="expenseAmount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                </div>
+
+                <button type="submit" class="add-expense-submit">
+                    Add Expense
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="navbar">
+        <div class="left">
+            <p class="logo">Pocketly</p>
+            <ul class="nav-items">
+                <li><a href="../index.html" class="active">Dashboard</a></li>
+                <li><a href="./transactions.html">Transactions</a></li>
+                <li><a href="./budget.html">Budget</a></li>
+            </ul>
+        </div>
+        <div class="right">
+            <span class="userName">User</span>
+            <i class="fa-regular fa-user profile-icon"></i>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="header">
+            <div class="header-greetings">Welcome back, User!</div>
+            <div class="date">26 November</div>
+            <div class="add-expense">
+                <button class="addExpenseButton">Add Expense</button>
+            </div>
+        </div>
+        <div class="transactions">
+
+                    <table class="transaction-table">
+                
+                        <thead class="transaction-table-head">
+                            <tr class="transaction-header-row">
+                                <th class="transaction-type-heading">Type</th>
+                                <th class="transaction-date-heading">Date</th>
+                                <th class="transaction-amount-heading">Amount</th>
+                            </tr>
+                        </thead>
+                
+                        <tbody class="transaction-table-body">
+                            <!-- Recent trasactions will be dynamically loaded through as the under format  -->
+                            <!-- <tr class="transaction-row">
+                                <td class="transaction-type">Food</td>
+                                <td class="transaction-date">26-11-2026</td>
+                                <td class="transaction-amount">Rs. 120</td>
+                            </tr>
+                            -->
+                            
+                
+                        </tbody>
+                
+                    </table>
+    </div>
+
+    <script src="../Javascript/transactions.js"></script>
+    <script src="../Javascript/script.js"></script>
+</body>
+
+</html>

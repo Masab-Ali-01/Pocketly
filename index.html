@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pocketly | Dashboard</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- ADD EXPENSE WINDOW STYLING -->
+
+    <div class="expense-window" id="expenseWindow">
+
+        <div class="expense-window-content">
+
+            <div class="expense-header">
+                <h2>Add New Expense</h2>
+
+                <button type="button" class="close-expense-window" id="closeExpenseWindow">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="expenseForm">
+
+                <div class="expense-input-group">
+                    <label for="expenseType">Expense Type</label>
+
+                    <select id="expenseType" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Grocery">Grocery</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="expense-input-group">
+                    <label for="expenseAmount">Amount</label>
+
+                    <input type="number" id="expenseAmount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                </div>
+
+                <button type="submit" class="add-expense-submit">
+                    Add Expense
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <nav class="navbar">
+
+        <div class="left">
+
+            <p class="logo">Pocketly</p>
+
+            <ul class="nav-items">
+                <li><a href="./index.html" class="active">Dashboard</a></li>
+                <li><a href="./HTML/transactions.html">Transactions</a></li>
+                <li><a href="./HTML/budget.html">Budget</a></li>
+            </ul>
+
+        </div>
+
+        <div class="right">
+            <span class="userName">User</span>
+            <i class="fa-regular fa-user profile-icon"></i>
+        </div>
+
+    </nav>
+
+
+    <main class="main-container dashboard-page">
+
+        <header class="header">
+
+            <div class="header-greetings">
+                Welcome back, User!
+            </div>
+
+            <div class="date">
+                26 November
+            </div>
+
+            <div class="add-expense">
+                <button class="addExpenseButton">
+                    Add Expense
+                </button>
+            </div>
+
+        </header>
+
+
+        <section class="main-content-dashboard">
+
+
+            <!-- Monthly Expenses -->
+
+            <article class="main-chart dashboard-card">
+
+                <div class="dashboard-card-header">
+                    <h2>Monthly Expenses</h2>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="monthlyExpensesChart"></canvas>
+                </div>
+
+            </article>
+
+
+            <!-- Recent Transactions -->
+
+            <article class="recent-transactions dashboard-card">
+
+                <div class="dashboard-card-header">
+                    <h2>Recent Transactions</h2>
+                    <a href="./transactions.html">View all</a>
+                </div>
+            </article>
+
+
+            <!-- Expense Categories -->
+
+            <article class="expense-categories dashboard-card">
+
+                <div class="card-header">
+                    <h2>Expense Categories</h2>
+                </div>
+
+                <div class="category-layout">
+
+                    <div class="category-chart">
+                        <canvas id="expenseCategoriesChart"></canvas>
+                    </div>
+
+                    <div class="category-legend">
+
+                        <div class="category-item">
+                            <span class="legend-color dining-color"></span>
+                            <span class="category-name">Food</span>
+                            <strong class="categoryTotalExpense category-amount food">Rs. 0</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="legend-color groceries-color"></span>
+                            <span class="category-name">Grocery</span>
+                            <strong class="categoryTotalExpense category-amount grocery">Rs. 0</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="legend-color housing-color"></span>
+                            <span class="category-name">Bills</span>
+                            <strong class="categoryTotalExpense category-amount bills">Rs. 0</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="legend-color transport-color"></span>
+                            <span class="category-name">Travel</span>
+                            <strong class="categoryTotalExpense category-amount travel">Rs. 0</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="legend-color shopping-color"></span>
+                            <span class="category-name">Clothing</span>
+                            <strong class="categoryTotalExpense category-amount clothing">Rs. 0</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="legend-color other-color"></span>
+                            <span class="category-name">Other</span>
+                            <strong class="categoryTotalExpense category-amount other">Rs. 0</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- Budget Overview -->
+
+            <article class="budget-overview dashboard-card">
+
+                <div class="dashboard-card-header">
+                    <h2>Budget Overview</h2>
+                    <a href="./budget.html">View all</a>
+                </div>
+
+                <div class="budget-overview-list">
+                    <!-- Budget categories dynamically added using JS -->
+                </div>
+
+            </article>
+
+
+        </section>
+
+    </main>
+
+
+    <script src="./Javascript/chart.umd.js"></script>
+    <script src="./Javascript/script.js"></script>
+
+</body>
+
+</html>
