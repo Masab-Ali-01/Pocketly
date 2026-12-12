@@ -21,5 +21,4 @@ for (let i = (transactions.length -1); i >=0 ; i--) {
         <td class="transaction-amount">Rs. ${transaction.amount}</td>
     </tr>
     `
-    
 }

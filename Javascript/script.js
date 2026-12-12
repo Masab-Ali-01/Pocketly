@@ -517,7 +517,4 @@ function displayBudgetOverview() {
 
     budgetOverview.innerHTML = budgetHTML;
 }
-
-
-// call function
 displayBudgetOverview();
