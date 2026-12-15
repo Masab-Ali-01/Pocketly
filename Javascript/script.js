@@ -46,6 +46,23 @@ function addDummyExpenses() {
 
 addDummyExpenses();
 
+//add dummy budget
+let budgets = localStorage.getItem("budgets");
+
+    if (budgets == null) {
+
+        budgets = [
+            { type: "Food", amount: 5000 },
+            { type: "Travel", amount: 5000 },
+            { type: "Clothing", amount: 5000 },
+            { type: "Grocery", amount: 5000 },
+            { type: "Bills", amount: 5000 },
+            { type: "Other", amount: 5000 }
+        ];
+
+        localStorage.setItem("budgets", JSON.stringify(budgets));
+    }
+
 
 /* add expense window */
 
